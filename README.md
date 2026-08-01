@@ -10,7 +10,12 @@ The application can:
 - Apply leave for employees
 
 ---
+## Project Modules
 
+- **aihrassistant** – Spring AI application that performs RAG and communicates with the MCP server.
+- **hr-mcp-server** – Spring AI MCP server exposing HR tools such as leave balance and leave application.
+
+---
 ## Features
 
 ### Retrieval Augmented Generation (RAG)
