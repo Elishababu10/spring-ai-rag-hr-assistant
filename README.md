@@ -1,136 +1,146 @@
-# AI HR Assistant using Spring AI, RAG and MCP
+AI HR Assistant using Spring AI, RAG & MCP
 
-AI HR Assistant is an AI-powered application built using **Spring Boot**, **Spring AI**, **Ollama**, **PostgreSQL PGVector**, and **Model Context Protocol (MCP)**.
+An AI-powered HR Assistant built with Spring Boot, Spring AI, Ollama, PostgreSQL PGVector, and Model Context Protocol (MCP).
 
-The application can:
-- Answer HR policy questions using Retrieval Augmented Generation (RAG)
-- Retrieve relevant information from HR documents
-- Call external HR tools using MCP
-- Get employee leave balance
-- Apply leave for employees
+The application combines Retrieval-Augmented Generation (RAG) with Model Context Protocol (MCP) to answer HR policy questions from documents and execute HR operations through AI-powered tools.
 
----
-## Project Modules
+🚀 Features
+📄 Retrieval-Augmented Generation (RAG)
+Reads HR policy documents (PDF)
+Splits documents into chunks
+Generates embeddings using nomic-embed-text
+Stores embeddings in PostgreSQL PGVector
+Retrieves relevant document chunks
+Generates accurate responses using Llama 3.2
+🔧 Model Context Protocol (MCP)
 
-- **aihrassistant** – Spring AI application that performs RAG and communicates with the MCP server.
-- **hr-mcp-server** – Spring AI MCP server exposing HR tools such as leave balance and leave application.
+Implemented both MCP Client and MCP Server using Spring AI.
 
----
-## Features
+Available AI Tools:
 
-### Retrieval Augmented Generation (RAG)
+✅ Get Employee Leave Balance
+✅ Apply Leave for Employee
 
-- Reads HR policy documents
-- Creates embeddings using Ollama
-- Stores embeddings in PostgreSQL PGVector
-- Retrieves relevant document chunks
-- Generates context-aware responses using LLM
+Example Queries:
 
-### Model Context Protocol (MCP)
+What is the leave policy?
+Get leave balance of employee E101
+Apply 3 days sick leave for employee E101
+🏗️ Architecture
+                         User
+                           │
+                           ▼
+         AI HR Assistant (Spring Boot + Spring AI)
+                           │
+            ┌──────────────┴──────────────┐
+            │                             │
+            ▼                             ▼
+       RAG Pipeline                 MCP Client
+            │                             │
+            ▼                             ▼
+   PostgreSQL + PGVector           MCP Server
+            │                             │
+            ▼                             ▼
+    HR Policy Documents             HR Tools
+                                          │
+                        ┌─────────────────┴─────────────────┐
+                        ▼                                   ▼
+                Leave Balance Tool                 Apply Leave Tool
+🛠️ Tech Stack
+Technology	Version
+Java	17
+Spring Boot	3.5.8
+Spring AI	1.0.3
+Ollama	Llama 3.2
+Embedding Model	nomic-embed-text
+PostgreSQL	Latest
+PGVector	Latest
+MCP Client	Spring AI
+MCP Server	Spring AI
+Maven	Build Tool
+📁 Project Structure
+spring-ai-rag-hr-assistant/
 
-Implemented MCP Client and MCP Server using Spring AI.
-
-Available HR Tools:
-
-- Get Leave Balance
-- Apply Leave
-
-Example Questions:
-
-- What is the leave policy?
-- Get leave balance of employee E101
-- Apply 3 days sick leave for employee E101
-
----
-
-## Architecture
-
-```text
-                     User
-                       |
-                       v
-      AI HR Assistant (Spring Boot + Spring AI)
-                       |
-          +------------+-------------+
-          |                          |
-          v                          v
-      RAG Pipeline              MCP Client
-          |                          |
-          v                          v
- PostgreSQL PGVector           MCP Server
-          |                          |
-          v                          v
-    HR Policy Documents         HR Tools
-```
-
----
-
-## Tech Stack
-
-- Java 17
-- Spring Boot 3.5.8
-- Spring AI 1.0.3
-- Ollama (Llama 3.2)
-- Ollama Embeddings (nomic-embed-text)
-- PostgreSQL
-- PGVector
-- Spring AI MCP Client
-- Spring AI MCP Server
-- Maven
-
----
-
-## Project Structure
-
-```text
-spring-ai-rag-hr-assistant
-
-├── aihrassistant
-│   ├── RAG Application
+├── aihrassistant/
+│   ├── RAG Pipeline
 │   ├── MCP Client
-│   └── REST APIs
+│   ├── REST Controllers
+│   ├── Vector Store
+│   └── Chat APIs
 │
-└── hr-mcp-server
+└── hr-mcp-server/
     ├── MCP Server
     ├── HR Tools
-    └── Tool Configuration
-```
-
----
-
-## Example Queries
-
-### HR Policy
-
-```
+    ├── Tool Configuration
+    └── Leave Management APIs
+🔄 Application Flow
+RAG Flow
+User Question
+      │
+      ▼
+QuestionAnswerAdvisor
+      │
+      ▼
+PGVector Similarity Search
+      │
+      ▼
+Relevant Document Chunks
+      │
+      ▼
+Llama 3.2
+      │
+      ▼
+Response
+MCP Flow
+User Question
+      │
+      ▼
+LLM
+      │
+      ▼
+MCP Client
+      │
+      ▼
+HR MCP Server
+      │
+      ▼
+HR Tool Execution
+      │
+      ▼
+Response
+💬 Sample Queries
+HR Policy
 What is the leave policy?
-```
-
-### Leave Balance
-
-```
+Leave Balance
 Get leave balance of employee E101
-```
-
-### Apply Leave
-
-```
+Apply Leave
 Apply 3 days sick leave for employee E101
-```
+Combined RAG + MCP
+According to the leave policy, apply 2 days of sick leave for employee E101.
+✨ Future Enhancements
+Connect HR tools with PostgreSQL employee database
+JWT Authentication & Authorization
+React Frontend
+Employee Profile Management
+Attendance Management
+Payroll Management
+Holiday Calendar Tool
+Email Notifications
+Multi-Agent AI Workflow
+Multi-MCP Server Integration
+🎯 Learning Outcomes
 
----
+This project demonstrates:
 
-## Future Enhancements
+Spring AI ChatClient
+Retrieval-Augmented Generation (RAG)
+Vector Embeddings
+PostgreSQL PGVector
+Ollama Integration
+MCP Client & MCP Server
+AI Tool Calling
+Spring Boot REST APIs
+Document-based Question Answering
+👨‍💻 Author
 
-- Connect HR tools with PostgreSQL employee database
-- Add JWT Authentication
-- Build React Frontend
-- Add Employee Profile APIs
-- Add Attendance and Payroll Tools
-- Integrate additional MCP tools
-
----
-
-## Author
-
-Developed as a learning project to explore Spring AI, Retrieval Augmented Generation (RAG), and Model Context Protocol (MCP).
+Developed as a learning project to explore Spring AI, Retrieval-Augmented Generation (RAG), Model Context Protocol (MCP), Ollama, and Vector Databases by building an end-to-end AI-powered HR Assistant.
